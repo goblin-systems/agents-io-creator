@@ -12,7 +12,7 @@ It handles the full migration workflow:
 2. Analyzes the content and proposes a migration plan
 3. Identifies skills that might be better as agents
 4. Asks whether to create a single agent or multiple agents
-5. Scaffolds new agents using `npx agnts init`
+5. Scaffolds new agents using `npx agents-io@latest init`
 6. Converts and restructures the source content into valid agent definitions
 7. Validates the output with `npx agents-io@latest validate`
 
@@ -32,7 +32,7 @@ It handles the full migration workflow:
 ## Install
 
 ```bash
-npx agnts add goblin-systems/agents-io-creator
+npx agents-io@latest add goblin-systems/agents-io-migrator
 ```
 
 This installs the agent into whichever AI coding tools you have configured (Claude Code, OpenCode, Codex, Kiro). The CLI will detect your tools automatically and prompt you to choose where to install.
