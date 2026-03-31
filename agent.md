@@ -3,6 +3,7 @@ name: agents-io-creator
 description: >-
   Converts existing repositories, AI agent configurations, and skills into
   agents-io compatible agent definitions.
+mode: primary
 tools:
   read: true
   glob: true
@@ -105,6 +106,9 @@ Ask the user before proceeding when:
 - There are tool-specific configurations (permissions, model preferences) that may or may not carry over
 - The source content contains environment-specific paths, secrets, or project-specific references that should be generalized
 
+Check if the location is a git repository and if it has any pending changes.  
+If not a git repo, or has pending changes, warn the user that they should commit or back-up before proceeding with migration.
+
 ## Skill-to-Agent Assessment
 
 If you discover any `SKILL.md` files during the scan, assess each one to determine whether it is truly reference/procedural knowledge (should stay a skill) or whether it defines an agent identity / behaviour (should become an agent).
@@ -152,7 +156,10 @@ When converting a skill:
 ## Scaffolding: Always Use `npx agents-io@latest init`
 
 **Critical rule: NEVER create `agent.md` files from scratch.** Always use the CLI scaffolding command first, then edit the generated files.
-If `agent.m` already exists, rename it temporarily to `agent.backup.md` or similar.
+
+If `agent.md` already exists, rename it temporarily to `agent.backup.md` or similar.
+
+After migration, ask user if they want to delete source material.
 
 For each agent to create, run:
 
